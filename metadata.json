@@ -1,0 +1,6 @@
+{
+  "name": "遠距視訊醫療與 FHIR 病歷管理系統",
+  "description": "提供患者端與醫護端網頁，患者端可透過 AI 多模態 OCR 掃描中華民國健保卡自動建檔，並與醫師端即時連線同步，生成 HL7 FHIR 國際標準之醫療病歷及處方資訊。",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

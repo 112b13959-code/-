@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "SF Pro Display", "-apple-system", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-apple-blue: #0071e3;
+  --color-apple-green: #34c759;
+  --color-apple-teal: #30b0c7;
+  --color-apple-pink: #ff2d55;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #f5f5f7;
+  color: #1d1d1f;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom scrollbar for modern cards */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1d1d6;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c1c1c6;
+}
+
+/* Soft transition effects */
+.transition-apple {
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
