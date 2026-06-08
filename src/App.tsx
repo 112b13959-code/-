@@ -29,6 +29,7 @@ export default function App() {
   const [mode, setMode] = useState<PortalMode>("select");
   const [selectedPatient, setSelectedPatient] = useState<Patient | null>(null);
   const [selectedConsultation, setSelectedConsultation] = useState<Consultation | null>(null);
+  const [showFhirInspector, setShowFhirInspector] = useState(false);
 
   // Parse location search query for URL routing compatibility
   useEffect(() => {
@@ -79,6 +80,19 @@ export default function App() {
 
           {/* Quick Route Buttons */}
           <div className="flex items-center space-x-2">
+            {mode !== "select" && (
+              <button
+                onClick={() => setShowFhirInspector(!showFhirInspector)}
+                className={`px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center space-x-1.5 border ${
+                  showFhirInspector
+                    ? "bg-teal-500/10 text-teal-700 border-teal-200"
+                    : "bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-600"
+                }`}
+              >
+                <Layers className="h-4 w-4" />
+                <span>{showFhirInspector ? "隱藏整合碼" : "顯示整合碼"}</span>
+              </button>
+            )}
             <button
               onClick={() => changePortalMode("patient")}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
@@ -205,7 +219,7 @@ export default function App() {
         {mode !== "select" && (
           <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 min-h-0">
             {/* Main Portal View */}
-            <div className="lg:col-span-7 flex flex-col min-h-0">
+            <div className={`${showFhirInspector ? "lg:col-span-7" : "lg:col-span-12"} flex flex-col min-h-0`}>
               {mode === "patient" ? (
                 <PatientPortal
                   onSelectPatient={setSelectedPatient}
@@ -222,12 +236,14 @@ export default function App() {
             </div>
 
             {/* Right Side HL7 FHIR Code Inspection board */}
-            <div className="lg:col-span-5 flex flex-col min-h-0">
-              <FHIRVisualizer
-                currentPatient={selectedPatient}
-                currentConsultation={selectedConsultation}
-              />
-            </div>
+            {showFhirInspector && (
+              <div className="lg:col-span-5 flex flex-col min-h-0">
+                <FHIRVisualizer
+                  currentPatient={selectedPatient}
+                  currentConsultation={selectedConsultation}
+                />
+              </div>
+            )}
           </div>
         )}
 
